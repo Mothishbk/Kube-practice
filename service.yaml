@@ -1,0 +1,66 @@
+# Incident 01 — Infrastructure Visibility Failure
+
+## Expected outcome
+- Kubernetes deployment is applied ✅
+- **But the application never becomes reachable** ❌
+
+## Situation
+A Kubernetes deployment was applied successfully.
+
+From the outside:
+- The cluster exists
+- Manifests apply without errors
+- No obvious failures are reported
+
+However:
+- The application does not start
+- The service is not reachable
+- Production is effectively down
+
+There are no CI/CD pipelines involved.
+There are no application crashes.
+
+This is an **infrastructure visibility and connectivity failure**.
+
+## Business impact
+Production is unavailable.
+
+The team cannot determine:
+- Whether the application is actually running
+- Whether the failure is caused by the app or the platform
+- Whether the release artifact is even reachable by the cluster
+
+Delivery is blocked until service availability is restored.
+
+## Expected initial observation (broken state)
+After running the setup scripts:
+- The deployment does not become healthy
+- Pods fail to start or remain pending
+- The service is not reachable
+
+That failure **is expected** at the start of the incident.
+
+## Your job
+1. Prove whether the application container is running.
+2. Identify what prevents the container from starting.
+3. Determine which infrastructure component is misconfigured.
+4. Apply a **minimal, correct fix** so the service becomes reachable.
+
+## Constraints
+- Do **NOT** modify application source code.
+- Do **NOT** “fix” the issue by deleting and recreating the cluster blindly.
+- Do **NOT** bypass the failure by changing image names or tags arbitrarily.
+- The fix must address the **infrastructure root cause directly**.
+- The fix must be reproducible from a clean setup.
+
+## Success criteria
+- The application Pod reaches a healthy `Running` state.
+- The service becomes reachable.
+- The fix survives a full cleanup and rerun.
+- You can explain the root cause in **one clear sentence**.
+
+## Notes
+No step-by-step instructions are provided.
+
+Some internal documentation is available in the `docs/` directory.
+You are expected to investigate like you would during a real production incident.

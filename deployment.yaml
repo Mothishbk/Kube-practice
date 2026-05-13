@@ -1,0 +1,22 @@
+# Operations Notes
+
+This service is operated without advanced observability tooling.
+
+## Operational Reality
+
+- There are no application-level dashboards
+- There is no external monitoring system
+- Failures may not be visible from the outside
+
+Engineers are expected to rely on:
+- Kubernetes resource status
+- Pod lifecycle information
+- Events and logs exposed by the cluster
+
+## Known Operational Risks
+
+- Infrastructure-level failures may appear as application issues
+- Lack of visibility can slow down root cause analysis
+- Misconfiguration can silently prevent workloads from running
+
+Operational confidence depends on correctly interpreting cluster state.

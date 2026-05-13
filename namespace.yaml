@@ -1,0 +1,20 @@
+# Service Runbook
+
+This runbook contains minimal operational guidance.
+
+## Service Access
+
+- The service is expected to be reachable via Kubernetes networking
+- If the service is unreachable, infrastructure state must be verified
+
+## Troubleshooting Approach
+
+When the service does not respond as expected:
+
+1. Verify Kubernetes objects exist
+2. Check Pod status and conditions
+3. Review recent cluster events
+4. Inspect logs if containers are running
+
+Not all failures will produce explicit error messages.
+
